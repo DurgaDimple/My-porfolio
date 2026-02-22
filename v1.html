@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durga G | Agentic AI Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+
+        :root {
+            --neon-blue: #00d2ff;
+            --neon-purple: #9d50bb;
+            --neon-pink: #ff007a;
+        }
+
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-5px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(157, 80, 187, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 122, 0.02) 0%, transparent 60%);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00d2ff',
+                            purple: '#9d50bb',
+                            pink: '#ff007a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion, AnimatePresence } = FramerMotion;
+
+        // Custom Icon Component to handle Lucide since we're using CDN
+        const Icon = ({ name, className = "w-6 h-6", color = "currentColor" }) => {
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, []);
+            return <i data-lucide={name} className={className} style={{ color }}></i>;
+        };
+
+        const Navbar = () => (
+            <nav className="fixed top-0 w-full z-50 glass px-6 py-4 flex justify-between items-center bg-black/50">
+                <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-purple"
+                >
+                    DURGA.AI
+                </motion.div>
+                <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest font-semibold">
+                    {['About', 'Skills', 'Experience', 'Projects'].map((item) => (
+                        <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-neon-blue transition-colors">{item}</a>
+                    ))}
+                </div>
+                <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    className="hidden md:block btn-primary px-6 py-2 rounded-full font-bold text-sm"
+                >
+                    Contact Me
+                </motion.button>
+            </nav>
+        );
+
+        const Hero = () => (
+            <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden">
+                <div className="bg-mesh"></div>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="text-center z-10"
+                >
+                    <div className="inline-block px-4 py-1 rounded-full border border-neon-blue/30 bg-neon-blue/5 text-neon-blue text-xs font-mono mb-6 uppercase tracking-widest">
+                        Agentic AI Architect
+                    </div>
+                    <h1 className="text-5xl md:text-8xl font-extrabold mb-6 tracking-tight">
+                        Durga G – <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink">Agentic AI Developer</span>
+                    </h1>
+                    <p className="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                        Building Autonomous AI Systems using LLMs, Multi-Agent Architectures, and Cloud AI Platforms.
+                    </p>
+                    <div className="flex flex-col md:flex-row gap-4 justify-center">
+                        <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            className="btn-primary px-8 py-4 rounded-full font-bold text-lg"
+                        >
+                            View My Work
+                        </motion.button>
+                        <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            className="px-8 py-4 rounded-full border border-white/10 glass-card hover:border-white/30 transition-all font-bold text-lg"
+                        >
+                            Download Resume
+                        </motion.button>
+                    </div>
+                </motion.div>
+
+                {/* Floating particles */}
+                <div className="absolute inset-0 -z-10 pointer-events-none">
+                    {[...Array(15)].map((_, i) => (
+                        <motion.div
+                            key={i}
+                            animate={{
+                                y: [0, -1000],
+                                opacity: [0, 0.5, 0]
+                            }}
+                            transition={{
+                                duration: 10 + Math.random() * 10,
+                                repeat: Infinity,
+                                delay: Math.random() * 10
+                            }}
+                            className="absolute w-1 h-1 bg-neon-blue rounded-full"
+                            style={{
+                                bottom: "-10px",
+                                left: `${Math.random() * 100}%`
+                            }}
+                        />
+                    ))}
+                </div>
+            </section>
+        );
+
+        const About = () => (
+            <section id="about" className="py-24 px-6 md:px-24">
+                <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <h2 className="text-4xl md:text-5xl font-extrabold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">The Architect Behind the Agent</h2>
+                        <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
+                            <p>
+                                With over <span className="text-neon-blue font-bold">4+ years of specialized experience</span> in the Generative AI landscape,
+                                I bridge the gap between static LLMs and dynamic autonomous systems.
+                            </p>
+                            <p>
+                                My expertise lies in crafting <span className="text-neon-purple font-bold">Multi-Agent Architectures</span>
+                                that don't just process information but reason and act autonomously. From complex RAG pipelines to
+                                enterprise-scale vector database implementations, I build the brains of tomorrow's software.
+                            </p>
+                            <p>
+                                I focus on building AI that is <span className="text-neon-pink font-bold">robust, scalable, and agentic</span>,
+                                leveraging the latest breakthroughs in LLM engineering (GPT-4+, LangGraph) and cloud infrastructure.
+                            </p>
+                        </div>
+                    </motion.div>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        className="relative"
+                    >
+                        <div className="aspect-square glass-card rounded-2xl flex items-center justify-center p-8 overflow-hidden">
+                            <Icon name="bot" className="w-48 h-48 text-neon-blue opacity-30" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/10 to-transparent"></div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+        );
+
+        const Skills = () => {
+            const skills = [
+                { category: "AI Technologies", items: ["GPT-5.2", "GPT-4", "LangGraph", "LangChain", "RAG", "Multi-Agent Systems"], icon: "brain" },
+                { category: "Vector Databases", items: ["FAISS", "ChromaDB"], icon: "database" },
+                { category: "Programming", items: ["Python", "FastAPI"], icon: "code-2" },
+                { category: "Cloud Platforms", items: ["Azure", "AWS", "GCP Vertex AI"], icon: "cloud" },
+                { category: "Databases", items: ["MongoDB", "SQL"], icon: "database" },
+            ];
+
+            return (
+                <section id="skills" className="py-24 px-6 md:px-24 bg-black/30">
+                    <div className="max-w-6xl mx-auto">
+                        <h2 className="text-4xl md:text-5xl font-extrabold mb-12 text-center text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">Core Neural Stack</h2>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {skills.map((skill, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: idx * 0.1 }}
+                                    className="glass-card p-8 rounded-2xl"
+                                >
+                                    <div className="mb-4 flex items-center gap-3">
+                                        <Icon name={skill.icon} className="w-6 h-6 text-neon-blue" />
+                                        <h3 className="text-xl font-bold">{skill.category}</h3>
+                                    </div>
+                                    <div className="flex flex-wrap gap-2">
+                                        {skill.items.map((item, i) => (
+                                            <span key={i} className="px-3 py-1 bg-white/5 rounded-md text-sm text-gray-400 border border-white/10 uppercase tracking-tighter">
+                                                {item}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Experience = () => {
+            const exp = [
+                { role: "Agentic AI Developer", company: "Reqpeadia (Client: Optum)", period: "2024 - Present", desc: "Developing autonomous AI agent systems for healthcare claims and analytics." },
+                { role: "Generative AI Engineer", company: "HCLTech", period: "2022 - 2024", desc: "Implemented enterprise-grade GenAI solutions and RAG pipelines." }
+            ];
+            return (
+                <section id="experience" className="py-24 px-6 md:px-24">
+                    <div className="max-w-4xl mx-auto">
+                        <h2 className="text-4xl font-extrabold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">Field Operations</h2>
+                        <div className="space-y-12">
+                            {exp.map((item, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, x: -30 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    className="relative pl-8 border-l border-neon-blue/20"
+                                >
+                                    <div className="absolute left-[-5px] top-0 w-[10px] h-[10px] bg-neon-blue rounded-full shadow-[0_0_10px_#00d2ff]"></div>
+                                    <span className="text-neon-blue font-mono text-sm mb-2 block">{item.period}</span>
+                                    <h3 className="text-2xl font-bold mb-1">{item.role}</h3>
+                                    <h4 className="text-lg text-neon-purple font-medium mb-4">{item.company}</h4>
+                                    <p className="text-gray-400 text-lg leading-relaxed">{item.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Projects = () => (
+            <section id="projects" className="py-24 px-6 md:px-24 bg-black/30">
+                <div className="max-w-6xl mx-auto">
+                    <h2 className="text-4xl font-extrabold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">Mission Log</h2>
+                    <motion.div
+                        whileHover={{ scale: 1.01 }}
+                        className="glass-card flex flex-col md:flex-row rounded-3xl overflow-hidden min-h-[400px]"
+                    >
+                        <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                            <h3 className="text-3xl font-bold mb-6">AI Claims Intelligence Platform</h3>
+                            <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                                An autonomous AI system for healthcare analytics using multi-agent architectures for RAG-based claims validation and processing.
+                            </p>
+                            <div className="flex flex-wrap gap-2 mb-8">
+                                {["Multi-Agent", "RAG", "Python", "FastAPI"].map((t, i) => (
+                                    <span key={i} className="px-3 py-1 bg-neon-blue/10 text-neon-blue rounded-full text-xs font-bold border border-neon-blue/20">
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                            <button className="flex items-center gap-2 text-neon-blue font-bold uppercase tracking-widest text-sm hover:translate-x-2 transition-transform">
+                                Explore Project <Icon name="external-link" className="w-4 h-4" />
+                            </button>
+                        </div>
+                        <div className="md:w-1/2 bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center p-12">
+                            <div className="w-full aspect-video glass rounded-xl flex items-center justify-center relative overflow-hidden shadow-2xl">
+                                <Icon name="cpu" className="w-32 h-32 text-white/50" />
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+        );
+
+        const Chatbot = () => {
+            const [isOpen, setIsOpen] = useState(false);
+            const [messages, setMessages] = useState([
+                { role: 'ai', text: "Hello! I'm Durga's AI Assistant. Ask me anything about Durga's experience or skills!" }
+            ]);
+            const [input, setInput] = useState('');
+            const [isTyping, setIsTyping] = useState(false);
+            const scrollRef = useRef(null);
+
+            useEffect(() => {
+                if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+            }, [messages]);
+
+            const handleSend = () => {
+                if (!input.trim()) return;
+                const userMsg = { role: 'user', text: input };
+                setMessages(prev => [...prev, userMsg]);
+                setInput('');
+                setIsTyping(true);
+
+                setTimeout(() => {
+                    let response = "That's a great question! Durga specializes in Agentic AI and Multi-Agent systems. ";
+                    const low = input.toLowerCase();
+                    if (low.includes('skill')) response = "Durga is an expert in GPT-4, LangGraph, Python, and Vector Databases (FAISS/ChromaDB).";
+                    else if (low.includes('exp')) response = "Durga has 4+ years of experience, including roles at Reqpeadia and HCLTech.";
+                    else if (low.includes('project')) response = "One of his key projects is the AI Claims Intelligence Platform for healthcare analytics.";
+
+                    setMessages(prev => [...prev, { role: 'ai', text: response }]);
+                    setIsTyping(false);
+                }, 1000);
+            };
+
+            return (
+                <div className="fixed bottom-8 right-8 z-[100]">
+                    <button onClick={() => setIsOpen(!isOpen)} className="w-16 h-16 rounded-full btn-primary flex items-center justify-center shadow-2xl">
+                        {isOpen ? <Icon name="x" className="text-white" /> : <Icon name="message-square" className="text-white" />}
+                    </button>
+                    <AnimatePresence>
+                        {isOpen && (
+                            <motion.div
+                                initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: 20, scale: 0.9 }}
+                                className="absolute bottom-20 right-0 w-[320px] md:w-[400px] h-[500px] glass rounded-3xl flex flex-col overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-neon-blue/30"
+                            >
+                                <div className="p-6 bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-full bg-neon-blue/30 flex items-center justify-center"><Icon name="bot" className="w-6 h-6 text-white" /></div>
+                                    <h4 className="font-bold">Durga AI Assistant</h4>
+                                </div>
+                                <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
+                                    {messages.map((m, i) => (
+                                        <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                            <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-neon-blue rounded-tr-none' : 'glass rounded-tl-none'}`}>
+                                                {m.text}
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {isTyping && <div className="text-xs text-gray-500 animate-pulse">Assistant is thinking...</div>}
+                                </div>
+                                <div className="p-4 bg-black/40 flex gap-2">
+                                    <input value={input} onChange={e => setInput(e.target.value)} onKeyPress={e => e.key === 'Enter' && handleSend()} placeholder="Type a message..." className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-neon-blue" />
+                                    <button onClick={handleSend} className="p-2 text-neon-blue"><Icon name="send" className="w-5 h-5" /></button>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="py-12 border-t border-white/10 text-center">
+                <div className="flex justify-center gap-8 mb-6">
+                    <Icon name="github" className="w-6 h-6 text-gray-400 hover:text-neon-blue cursor-pointer" />
+                    <Icon name="linkedin" className="w-6 h-6 text-gray-400 hover:text-neon-purple cursor-pointer" />
+                    <Icon name="mail" className="w-6 h-6 text-gray-400 hover:text-neon-pink cursor-pointer" />
+                </div>
+                <p className="text-gray-500 text-sm italic">Designed for the Next Era of Agentic Systems</p>
+            </footer>
+        );
+
+        const App = () => (
+            <div className="relative">
+                <Navbar />
+                <Hero />
+                <About />
+                <Skills />
+                <Experience />
+                <Projects />
+                <Chatbot />
+                <Footer />
+            </div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>

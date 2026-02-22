@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Durga G | Agentic AI Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --neon-blue: #00d2ff;
+      --neon-purple: #9d50bb;
+      --neon-pink: #ff007a;
+    }
+
+    body {
+      background-color: #050505;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .glass-card:hover {
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 210, 255, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+      box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 210, 255, 0.5);
+    }
+
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(157, 80, 187, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 122, 0.03) 0%, transparent 60%);
+    }
+
+    .neon-border {
+      position: relative;
+    }
+
+    .neon-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.5;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-neon {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .pulse-neon {
+      animation: pulse-neon 4s ease-in-out infinite;
+    }
+
+    .text-gradient {
+      background: linear-gradient(to r, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Reveal on scroll mock */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              blue: '#00d2ff',
+              purple: '#9d50bb',
+              pink: '#ff007a',
+            },
+            dark: '#050505'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body x-data="{ atTop: true, chatbotOpen: false }" @scroll.window="atTop = (window.pageYOffset > 50 ? false : true)">
+  <div class="bg-mesh"></div>
+
+  <!-- Navigation -->
+  <nav :class="atTop ? 'bg-transparent py-6' : 'glass py-4 shadow-2xl'"
+    class="fixed top-0 w-full z-50 transition-all duration-300 px-6 md:px-12 flex justify-between items-center">
+    <div class="text-2xl font-black tracking-tighter text-white">
+      DURGA<span class="text-neon-blue">.AI</span>
+    </div>
+    <div class="hidden md:flex gap-10 text-[11px] uppercase tracking-[0.2em] font-bold text-gray-400">
+      <a href="#about" class="hover:text-neon-blue transition-colors">About</a>
+      <a href="#skills" class="hover:text-neon-purple transition-colors">Skills</a>
+      <a href="#experience" class="hover:text-neon-pink transition-colors">Experience</a>
+      <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+    </div>
+    <button class="btn-primary px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white">
+      Connect
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-neon-blue/5 rounded-full blur-[120px]">
+      </div>
+    </div>
+
+    <div class="text-center z-10 max-w-5xl">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-neon-blue/20 bg-neon-blue/5 text-neon-blue text-[10px] font-bold uppercase tracking-[0.2em] mb-8 pulse-neon">
+        <i data-lucide="cpu" class="w-3 h-3"></i> Agentic AI Architect
+      </div>
+
+      <h1 class="text-5xl md:text-8xl lg:text-9xl font-black mb-8 tracking-tighter leading-none">
+        Durga G <br>
+        <span class="text-gradient">Agentic AI Developer</span>
+      </h1>
+
+      <p class="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed font-medium">
+        Building tomorrow's <span class="text-white">Autonomous AI Systems</span> using Multi-Agent
+        Architectures, LLM Engineering, and Scalable Cloud Platforms.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <a href="#projects"
+          class="btn-primary w-full sm:w-auto px-10 py-5 rounded-2xl font-extrabold text-lg flex items-center justify-center gap-3">
+          View My Mission Log <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#"
+          class="w-full sm:w-auto px-10 py-5 rounded-2xl border border-white/10 glass-card hover:border-neon-blue/40 transition-all font-extrabold text-lg flex items-center justify-center gap-3">
+          Download Intelligence <i data-lucide="file-text" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
+      <i data-lucide="chevron-down" class="w-8 h-8"></i>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 px-6 md:px-24 reveal">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+      <div class="order-2 lg:order-1">
+        <div class="glass-card rounded-[40px] p-6 relative group overflow-hidden">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 opacity-30 group-hover:opacity-50 transition-opacity">
+          </div>
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000"
+            alt="AI Conceptual" class="w-full h-[500px] object-cover rounded-[32px]">
+          <div class="absolute bottom-12 right-12 glass p-6 rounded-2xl animate-float">
+            <div class="text-4xl font-black text-neon-blue">4+</div>
+            <div class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Years Industry Exp.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2">
+        <h2 class="text-sm font-bold text-neon-blue uppercase tracking-[0.3em] mb-4">The Architect</h2>
+        <h3 class="text-4xl md:text-6xl font-black mb-8 leading-tight">Bridging LLMs and <span
+            class="text-gradient">Reasoning Agents</span></h3>
+
+        <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+          <p>
+            With a deep focus on the intersection of <span class="text-white font-bold">LLM
+              Engineering</span> and <span class="text-white font-bold">Autonomous Reasoning</span>,
+            I build systems that don't just generate text—they execute complex workflows.
+          </p>
+          <p>
+            My journey spans from optimizing high-throughput RAG pipelines to architecting multi-agent
+            swarms that represent the next evolution in software automation.
+          </p>
+          <div class="grid grid-cols-2 gap-6 pt-8">
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-white font-black">
+                <i data-lucide="zap" class="w-5 h-5 text-neon-blue"></i> Fast-Paced
+              </div>
+              <p class="text-sm text-gray-400 font-medium">Rapid prototyping and production deployment.
+              </p>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-white font-black">
+                <i data-lucide="shield-check" class="w-5 h-5 text-neon-purple"></i> Enterprise-Ready
+              </div>
+              <p class="text-sm text-gray-400 font-medium">Scalable, secure, and robust architectures.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 px-6 md:px-24 bg-black/40 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-purple/5 rounded-full blur-[100px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="text-sm font-bold text-neon-purple uppercase tracking-[0.3em] mb-4">Neural Stack</h2>
+        <h3 class="text-4xl md:text-6xl font-black mb-6">Expertise Overview</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- AI Tech -->
+        <div class="glass-card p-10 rounded-[32px] hover:shadow-[0_0_30px_rgba(0,210,255,0.1)]">
+          <div class="w-14 h-14 rounded-2xl bg-neon-blue/10 flex items-center justify-center mb-8">
+            <i data-lucide="brain-circuit" class="w-8 h-8 text-neon-blue"></i>
+          </div>
+          <h4 class="text-2xl font-black mb-6 italic">AI Technologies</h4>
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-blue"></i> GPT-5.2 / GPT-4</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-blue"></i> LangGraph / LangChain</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-blue"></i> RAG Pipelines</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-blue"></i> Multi-Agent Systems</li>
+          </ul>
+        </div>
+
+        <!-- Backend -->
+        <div class="glass-card p-10 rounded-[32px]">
+          <div class="w-14 h-14 rounded-2xl bg-neon-purple/10 flex items-center justify-center mb-8">
+            <i data-lucide="code" class="w-8 h-8 text-neon-purple"></i>
+          </div>
+          <h4 class="text-2xl font-black mb-6 italic">Infrastructure</h4>
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-purple"></i> Python / FastAPI</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-purple"></i> FAISS / ChromaDB</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-purple"></i> MongoDB / SQL</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-purple"></i> Vector Embeddings</li>
+          </ul>
+        </div>
+
+        <!-- Cloud -->
+        <div class="glass-card p-10 rounded-[32px]">
+          <div class="w-14 h-14 rounded-2xl bg-neon-pink/10 flex items-center justify-center mb-8">
+            <i data-lucide="cloud" class="w-8 h-8 text-neon-pink"></i>
+          </div>
+          <h4 class="text-2xl font-black mb-6 italic">Cloud Ecosystem</h4>
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-pink"></i> Azure AI Services</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-pink"></i> AWS SageMaker</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-pink"></i> GCP Vertex AI</li>
+            <li class="flex items-center gap-3 text-gray-300 font-medium"><i data-lucide="check-circle-2"
+                class="w-4 h-4 text-neon-pink"></i> Docker / Kubernetes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-32 px-6 md:px-24 reveal">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-sm font-bold text-neon-pink uppercase tracking-[0.3em] mb-4">Battle History</h2>
+      <h3 class="text-4xl md:text-6xl font-black mb-16 italic">Work Experience</h3>
+
+      <div class="space-y-20">
+        <div class="relative pl-12 border-l-2 border-dashed border-white/20">
+          <div class="absolute left-[-11px] top-0 w-5 h-5 bg-dark border-2 border-neon-blue rounded-full">
+          </div>
+          <div class="text-neon-blue font-mono font-bold mb-4">2024 — PRESENT</div>
+          <h4 class="text-3xl font-black mb-2 uppercase tracking-tight">Agentic AI Developer</h4>
+          <p class="text-2xl text-neon-purple font-bold mb-6 italic">Reqpeadia <span
+              class="text-white/40 text-lg font-medium not-italic ml-2">(Client: Optum Healthcare)</span>
+          </p>
+          <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
+            Pioneering autonomous AI agent systems for healthcare claims processing and predictive
+            analytics. Architecting multi-agent swarms that automate manual verification workflows with 98%
+            accuracy.
+          </p>
+        </div>
+
+        <div class="relative pl-12 border-l-2 border-dashed border-white/20">
+          <div class="absolute left-[-11px] top-0 w-5 h-5 bg-dark border-2 border-neon-purple rounded-full">
+          </div>
+          <div class="text-neon-purple font-mono font-bold mb-4">2022 — 2024</div>
+          <h4 class="text-3xl font-black mb-2 uppercase tracking-tight">Generative AI Engineer</h4>
+          <p class="text-2xl text-neon-pink font-bold mb-6 italic">HCLTech</p>
+          <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
+            Engineered enterprise-grade GenAI solutions focusing on RAG optimization and fine-tuning
+            open-source LLMs for specialized domain knowledge.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-32 px-6 md:px-24 bg-black/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div>
+          <h2 class="text-sm font-bold text-neon-blue uppercase tracking-[0.3em] mb-4">Special Ops</h2>
+          <h3 class="text-4xl md:text-6xl font-black italic">Major Project</h3>
+        </div>
+        <button
+          class="text-[10px] uppercase font-bold tracking-[0.2em] px-8 py-4 border border-white/10 rounded-full hover:border-neon-blue transition-all">
+          Explore All Projects
+        </button>
+      </div>
+
+      <div class="grid gap-12">
+        <div class="glass-card rounded-[48px] overflow-hidden flex flex-col lg:flex-row min-h-[500px]">
+          <div class="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center">
+            <div class="flex items-center gap-4 mb-8">
+              <span
+                class="px-5 py-1.5 rounded-full bg-neon-blue/10 text-neon-blue text-[10px] font-black uppercase border border-neon-blue/20 tracking-tighter">AI
+                AGENTS</span>
+              <span
+                class="px-5 py-1.5 rounded-full bg-white/5 text-gray-400 text-[10px] font-black uppercase border border-white/10 tracking-tighter">HEALTHCARE</span>
+            </div>
+            <h4 class="text-4xl md:text-5xl font-black mb-8 italic">AI Claims Intelligence Platform</h4>
+            <p class="text-xl text-gray-400 leading-relaxed mb-10">
+              An autonomous AI ecosystem designed for healthcare analytics, leveraging <span
+                class="text-white font-bold">multi-agent architectures</span> to perform complex
+              RAG-based claims validation and fraud detection.
+            </p>
+            <div class="flex items-center gap-8">
+              <a href="#"
+                class="flex items-center gap-3 text-neon-blue font-black uppercase tracking-widest text-xs group">
+                Case Study <i data-lucide="arrow-up-right"
+                  class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+              </a>
+              <a href="#" class="flex items-center gap-3 text-white/50 font-black uppercase tracking-widest text-xs">
+                Live Demo <i data-lucide="monitor" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+          <div
+            class="lg:w-1/2 bg-gradient-to-br from-neon-blue/10 via-neon-purple/10 to-transparent p-12 flex items-center justify-center relative">
+            <!-- Abstract Visual -->
+            <div class="w-full aspect-square glass-card rounded-[40px] shadow-2xl relative overflow-hidden group">
+              <div class="absolute inset-0 bg-dark/40 z-10"></div>
+              <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+              <div class="absolute inset-0 z-20 flex items-center justify-center">
+                <div class="w-32 h-32 rounded-full glass flex items-center justify-center animate-pulse">
+                  <i data-lucide="play" class="w-12 h-12 text-white fill-white ml-2"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-24 px-6 md:px-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+      <div class="text-center md:text-left">
+        <div class="text-3xl font-black tracking-tighter mb-4">DURGA<span class="text-neon-blue">.AI</span>
+        </div>
+        <p class="text-gray-500 max-w-sm font-medium">Available for specialized consulting on Agentic AI and
+          enterprise LLM infrastructure.</p>
+      </div>
+
+      <div class="flex gap-4">
+        <a href="#"
+          class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center hover:text-neon-blue transition-all">
+          <i data-lucide="github" class="w-6 h-6"></i>
+        </a>
+        <a href="#"
+          class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center hover:text-neon-purple transition-all">
+          <i data-lucide="linkedin" class="w-6 h-6"></i>
+        </a>
+        <a href="#"
+          class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center hover:text-neon-pink transition-all">
+          <i data-lucide="mail" class="w-6 h-6"></i>
+        </a>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 text-center text-[10px] uppercase font-bold tracking-[0.4em] text-gray-600">
+      &copy; 2026 Durga G. All Systems Online.
+    </div>
+  </footer>
+
+  <!-- Chatbot -->
+  <div class="fixed bottom-8 right-8 z-[100]" x-data="{ 
+        messages: [{role: 'ai', content: 'Hello! I am Durga G\'s personal AI assistant. How can I help you today?'}],
+        input: '',
+        isTyping: false,
+        sendMessage() {
+            if (!this.input.trim()) return;
+            this.messages.push({role: 'user', content: this.input});
+            const query = this.input.toLowerCase();
+            this.input = '';
+            this.isTyping = true;
+            
+            setTimeout(() => {
+                let reply = 'That is an excellent question. Durga is highly specialized in multi-agent systems and RAG pipelines.';
+                if (query.includes('skill')) reply = 'Durga is an expert in GPT-4, LangGraph, Python, and Vector Databases like FAISS.';
+                else if (query.includes('exp')) reply = 'Durga has 4+ years of industry experience, currently focusing on healthcare AI at Optum.';
+                else if (query.includes('project')) reply = 'His flagship project is the AI Claims Intelligence Platform for automated healthcare analytics.';
+                
+                this.messages.push({role: 'ai', content: reply});
+                this.isTyping = false;
+                this.$nextTick(() => {
+                    const el = document.getElementById('chat-scroll');
+                    el.scrollTop = el.scrollHeight;
+                });
+            }, 1000);
+        }
+    }">
+    <button @click="chatbotOpen = !chatbotOpen"
+      class="w-16 h-16 rounded-[24px] btn-primary flex items-center justify-center shadow-2xl relative overflow-hidden group">
+      <span class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+      <template x-if="!chatbotOpen">
+        <i data-lucide="message-square" class="w-7 h-7 text-white"></i>
+      </template>
+      <template x-if="chatbotOpen">
+        <i data-lucide="x" class="w-7 h-7 text-white"></i>
+      </template>
+    </button>
+
+    <div x-show="chatbotOpen" x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 scale-90 translate-y-10"
+      x-transition:enter-end="opacity-100 scale-100 translate-y-0" x-transition:leave="transition ease-in duration-200"
+      x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+      x-transition:leave-end="opacity-0 scale-90 translate-y-10"
+      class="absolute bottom-24 right-0 w-[350px] md:w-[400px] h-[550px] glass rounded-[32px] shadow-[0_30px_60px_rgba(0,0,0,0.6)] border border-neon-blue/20 flex flex-col overflow-hidden">
+
+      <!-- Chat Header -->
+      <div
+        class="p-6 bg-gradient-to-r from-neon-blue/10 to-neon-purple/10 border-b border-white/5 flex items-center gap-4">
+        <div
+          class="w-12 h-12 rounded-2xl bg-dark border border-neon-blue/30 flex items-center justify-center overflow-hidden">
+          <i data-lucide="bot" class="w-7 h-7 text-neon-blue"></i>
+        </div>
+        <div>
+          <h4 class="font-black text-white italic">DURGA_VIRTUAL_ASSISTANT</h4>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+            <span class="text-[9px] uppercase font-black text-gray-500 tracking-widest">Neural Link
+              Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Content -->
+      <div id="chat-scroll" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <template x-for="(msg, index) in messages" :key="index">
+          <div :class="msg.role === 'user' ? 'justify-end' : 'justify-start'" class="flex">
+            <div
+              :class="msg.role === 'user' ? 'bg-neon-blue text-white rounded-tr-none' : 'glass-card text-gray-200 rounded-tl-none border-white/5'"
+              class="max-w-[85%] px-5 py-3.5 rounded-2xl text-[13px] font-medium shadow-lg" x-text="msg.content">
+            </div>
+          </div>
+        </template>
+        <div x-show="isTyping" class="flex justify-start">
+          <div class="glass-card px-4 py-2 rounded-2xl rounded-tl-none flex gap-1">
+            <span class="w-1.5 h-1.5 bg-neon-blue rounded-full animate-bounce"></span>
+            <span class="w-1.5 h-1.5 bg-neon-blue rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-1.5 h-1.5 bg-neon-blue rounded-full animate-bounce [animation-delay:0.4s]"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="p-6 bg-dark/40 border-t border-white/5">
+        <div class="relative">
+          <input x-model="input" @keydown.enter="sendMessage()" type="text"
+            placeholder="Query the developer intelligence..."
+            class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-6 pr-14 text-sm focus:outline-none focus:border-neon-blue transition-all">
+          <button @click="sendMessage()"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-neon-blue hover:scale-110 transition-transform">
+            <i data-lucide="send" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Init Lucide
+    lucide.createIcons();
+
+    // Reveal on scroll logic
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
